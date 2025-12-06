@@ -1,0 +1,29 @@
+<h2>Available Rides</h2>
+
+<label>Filter by Vehicle Type:</label>
+<select #vType (change)="filterByType(vType.value)">
+  <option value="">All</option>
+  <option value="Car">Car</option>
+  <option value="Bike">Bike</option>
+</select>
+
+<label style="margin-left: 20px;">Search by Time:</label>
+<input type="time" [(ngModel)]="searchTime">
+<button (click)="searchByTime()">Search</button>
+
+<hr />
+
+<div *ngIf="rides.length === 0" class="no-rides">
+  No available rides found for the selected criteria.
+</div>
+
+<div *ngFor="let ride of rides" class="ride-card">
+  <p><b>Owner:</b> {{ ride.ownerEmployeeId }}</p>
+  <p><b>Vehicle:</b> {{ ride.vehicleType }} - {{ ride.vehicleNo }}</p>
+  <p><b>Seats Left:</b> {{ ride.vacantSeats }}</p>
+  <p><b>Pickup:</b> {{ ride.pickupPoint }}</p>
+  <p><b>Destination:</b> {{ ride.destination }}</p>
+  <p><b>Time:</b> {{ ride.timeISO | date:'shortTime' }}</p>
+
+  <button (click)="bookRide(ride)">Pick a ride</button>
+</div>
